@@ -1,0 +1,7 @@
+# Canvas BMv2 runtime image (Task 3 standalone demo).
+# Adds iproute2 + ethtool to the stock BMv2 image so we can create the veth
+# pairs the demo needs (the base p4lang/behavioral-model image lacks `ip`).
+FROM p4lang/behavioral-model:latest
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends iproute2 ethtool \
+ && rm -rf /var/lib/apt/lists/*

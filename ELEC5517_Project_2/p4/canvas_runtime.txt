@@ -1,0 +1,17 @@
+# Canvas P4 runtime table entries (Task 3)
+#
+# These populate the two tables in task3_canvas.p4 for a 2-host demo on a
+# single BMv2 switch (h1 = 10.0.1.1 on port 1, h2 = 10.0.3.3 on port 2).
+# Feed them to the BMv2 runtime CLI:
+#
+#   simple_switch_CLI < p4/canvas_runtime.txt
+#
+# ipv4_lpm: ipv4_forward(egress_port, srcMac, dstMac)
+table_add ipv4_lpm ipv4_forward 10.0.1.1/32 => 1 00:00:00:00:01:01 00:00:00:00:01:01
+table_add ipv4_lpm ipv4_forward 10.0.3.3/32 => 2 00:00:00:00:03:03 00:00:00:00:03:03
+
+# canvas_qos: match on the custom canvas.traffic_type field
+#   1 = lecture  -> prioritize_lecture (DiffServ AF41 = 34)
+#   3 = exam     -> prioritize_exam    (DiffServ EF  = 46)
+table_add canvas_qos prioritize_lecture 1 =>
+table_add canvas_qos prioritize_exam    3 =>
