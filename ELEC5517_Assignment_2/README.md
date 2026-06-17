@@ -62,15 +62,7 @@ command's environment - it does **not** persist in your shell:
 ONOS_IP=localhost python3 task2_onos_meters.py   # works (script sees localhost)
 echo $ONOS_IP                                     # prints an empty line - expected!
 ```
-This is normal shell behaviour, not a bug. If you want it to stick for the rest
-of the session, `export` it instead:
-```bash
-export ONOS_IP=localhost      # now persists in this shell
-python3 task2_onos_meters.py
-echo $ONOS_IP                 # prints: localhost
-```
-(`export` lasts only for the current terminal session; open a new terminal and
-you set it again.)
+This is normal shell behaviour, not a bug.
 
 ---
 
@@ -107,18 +99,9 @@ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' ono
 docker exec -it mininet-dev bash
 pkill -9 -f "[t]ask1_topology"; mn -c          # stop any prior run, clean veths
 cd /root/canvas
-python3 task1_topology.py --onos-ip 172.17.0.3 --students 3
+python3 task1_topology.py --onos-ip <onos_ip> --students 3
 mininet> pingall
 ```
-
-> Tip: to make the name `onos` resolvable from inside the container (so you can
-> stop chasing the changing IP), put both containers on a user-defined network:
-> ```bash
-> docker network create canvas-net
-> docker network connect canvas-net onos
-> docker network connect canvas-net mininet-dev
-> # then inside mininet-dev you can use --onos-ip onos
-> ```
 
 ---
 
